@@ -9,7 +9,6 @@ import { GrammarRules } from './GrammarRules';
 import { RecoveryModal, useRecovery } from './RecoveryModal';
 import { StatusChips } from './StatusChips';
 import { TabContainer, type Tab } from './TabContainer';
-import { PerformanceTab } from './PerformanceTab';
 import { DownloadTab } from './DownloadTab';
 import { PositioningTab } from './PositioningTab';
 import { deferredRenderManager } from '../core/deferred-render';
@@ -210,6 +209,13 @@ export const App: Component<AppProps> = (props) => {
                   }
                 },
                 {
+                  id: 'grammar',
+                  label: 'Grammar',
+                  icon: '📖',
+                  content: GrammarRules,
+                  props: {}
+                },
+                {
                   id: 'save',
                   label: 'Save',
                   icon: '💾',
@@ -229,21 +235,6 @@ export const App: Component<AppProps> = (props) => {
                   label: 'Download',
                   icon: '📥',
                   content: DownloadTab,
-                  props: {
-                    getP: () => {
-                      if (!props.p5Instance) {
-                        return null;
-                      }
-                      return props.p5Instance;
-                    },
-                    requestRedraw: handleRequestRedraw
-                  }
-                },
-                {
-                  id: 'performance',
-                  label: 'Performance',
-                  icon: '📊',
-                  content: PerformanceTab,
                   props: {
                     getP: () => {
                       if (!props.p5Instance) {
