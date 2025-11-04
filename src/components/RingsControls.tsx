@@ -20,6 +20,8 @@ import {
   updateGlobalSetting,
   hasChanges,
   clearChanges,
+  guidesVisible,
+  setGuidesVisible,
 } from "../store/artwork";
 import { colorToRgbString, batchConvertColorsToRgb } from "../core/color";
 import type { Ring } from "../model/ring";
@@ -599,6 +601,11 @@ const GlobalControls: Component<RingsControlsProps> = (props) => {
     updateGlobalSetting('globalStrokeWidth', value);
   };
 
+  const handleGuidesToggle = (checked: boolean) => {
+    setGuidesVisible(checked);
+    props.requestRedraw();
+  };
+
   return (
     <div class="global-controls-compact">
       <div class="global-control-item">
@@ -655,6 +662,18 @@ const GlobalControls: Component<RingsControlsProps> = (props) => {
           class="global-control-range"
         />
         <span class="global-control-value">{globalStrokeWidth().toFixed(1)}</span>
+      </div>
+
+      {/* Show Guides Checkbox */}
+      <div class="global-control-item">
+        <label class="guides-checkbox">
+          <input
+            type="checkbox"
+            checked={guidesVisible()}
+            onChange={(e) => handleGuidesToggle(e.currentTarget.checked)}
+          />
+          View Guides
+        </label>
       </div>
     </div>
   );
