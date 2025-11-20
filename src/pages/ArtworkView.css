@@ -1,0 +1,141 @@
+.artwork-view-container {
+  width: 100%;
+  min-height: 100vh;
+  background: #000;
+  color: #fff;
+}
+
+.artwork-view {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.artwork-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.back-button {
+  background: #333;
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 1rem;
+  transition: background 0.2s;
+}
+
+.back-button:hover {
+  background: #444;
+}
+
+.artwork-title {
+  flex: 1;
+  text-align: center;
+}
+
+.artwork-title h1 {
+  margin: 0 0 0.5rem 0;
+  font-size: 2rem;
+}
+
+.artwork-author {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: #999;
+  font-size: 1rem;
+}
+
+.author-pfp {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.artwork-stats {
+  color: #999;
+  font-size: 0.9rem;
+}
+
+.artwork-canvas-container {
+  width: 100%;
+  aspect-ratio: 1;
+  max-width: 800px;
+  margin: 0 auto;
+  background: #000;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.artwork-footer {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.create-button {
+  background: #fff;
+  color: #000;
+  border: none;
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: opacity 0.2s;
+}
+
+.create-button:hover {
+  opacity: 0.8;
+}
+
+.loading,
+.error {
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.error p {
+  color: #999;
+  margin-bottom: 1rem;
+}
+
+.error button {
+  background: #fff;
+  color: #000;
+  border: none;
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+@media (max-width: 768px) {
+  .artwork-view {
+    padding: 1rem;
+  }
+
+  .artwork-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .artwork-title {
+    text-align: left;
+  }
+
+  .artwork-title h1 {
+    font-size: 1.5rem;
+  }
+
+  .artwork-author {
+    justify-content: flex-start;
+  }
+}

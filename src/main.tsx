@@ -1,7 +1,8 @@
 import './style.css';
 import { mountSketch } from './core/p5-sketch';
 import { render } from 'solid-js/web';
-import { App } from './components/App';
+import { RootApp } from './components/RootApp';
+import { FarcasterProvider } from './context/FarcasterContext';
 import { trackEvent, AnalyticsEvents } from './utils/analytics';
 
 // Create the main app container
@@ -86,7 +87,11 @@ const waitForP5Instance = () => {
   if (p5Instance && p5Instance._renderer) {
     // Render Solid.js App component directly to the app container
     try {
-      render(() => <App p5Instance={p5Instance} requestRedraw={api.redraw} />, appContainer);
+      render(() => (
+        <FarcasterProvider>
+          <RootApp p5Instance={p5Instance} requestRedraw={api.redraw} />
+        </FarcasterProvider>
+      ), appContainer);
     } catch (error) {
     }
   } else {
