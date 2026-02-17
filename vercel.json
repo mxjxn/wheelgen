@@ -1,0 +1,35 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "framework": "vite",
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "/api/$1"
+    },
+    {
+      "src": "/.well-known/farcaster.json",
+      "dest": "/api/manifest"
+    },
+    {
+      "src": "/art/([^/]+)",
+      "dest": "/index.html"
+    },
+    {
+      "src": "/gallery",
+      "dest": "/index.html"
+    },
+    {
+      "src": "/create",
+      "dest": "/index.html"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/$1"
+    }
+  ],
+  "env": {
+    "POSTGRES_URL": "@postgres_url",
+    "FARCASTER_APP_FID": "@farcaster_app_fid"
+  }
+}

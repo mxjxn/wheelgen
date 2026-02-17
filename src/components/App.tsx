@@ -11,6 +11,7 @@ import { StatusChips } from './StatusChips';
 import { TabContainer, type Tab } from './TabContainer';
 import { DownloadTab } from './DownloadTab';
 import { PositioningTab } from './PositioningTab';
+import { PublishTab } from './PublishTab';
 import { deferredRenderManager } from '../core/deferred-render';
 import type p5 from 'p5';
 import '../styles/components/status-chips.css';
@@ -21,6 +22,7 @@ import '../styles/components/performance-monitor.css';
 import '../styles/components/download-button.css';
 import '../styles/components/zoom-controls.css';
 import '../styles/components/tab-integrations.css';
+import '../styles/components/publish-tab.css';
 
 interface AppProps {
   p5Instance: p5;
@@ -235,6 +237,21 @@ export const App: Component<AppProps> = (props) => {
                   label: 'Download',
                   icon: '📥',
                   content: DownloadTab,
+                  props: {
+                    getP: () => {
+                      if (!props.p5Instance) {
+                        return null;
+                      }
+                      return props.p5Instance;
+                    },
+                    requestRedraw: handleRequestRedraw
+                  }
+                },
+                {
+                  id: 'publish',
+                  label: 'Publish',
+                  icon: '🚀',
+                  content: PublishTab,
                   props: {
                     getP: () => {
                       if (!props.p5Instance) {

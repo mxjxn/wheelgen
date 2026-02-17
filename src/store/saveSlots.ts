@@ -415,7 +415,48 @@ class SaveSlotService {
     }
   }
 
+  /**
+   * Public method to serialize artwork state
+   */
+  public serialize(state: ArtworkState, p: p5): SerializedArtwork {
+    return this.serializeArtwork(state, p);
+  }
+
+  /**
+   * Public method to deserialize artwork state
+   */
+  public deserialize(serialized: SerializedArtwork, p: p5): Partial<ArtworkState> {
+    return this.deserializeArtwork(serialized, p);
+  }
+
 }
 
 // Export singleton instance
 export const saveSlotService = new SaveSlotService();
+
+// Helper functions for external use
+export function serializeArtwork(p?: p5): SerializedArtwork {
+  // Import here to avoid circular dependency
+  const { rings, palette, innerDot, globals, guidesVisible, backgroundColor, colorLock } =
+    require('./artwork') as typeof import('./artwork');
+
+  if (!p) {
+    throw new Error('p5 instance is required for serialization');
+  }
+
+  const state: ArtworkState = {
+    rings: rings(),
+    palette: palette(),
+    innerDot: innerDot(),
+    globals: globals(),
+    guidesVisible: guidesVisible(),
+    backgroundColor: backgroundColor(),
+    colorLock: colorLock(),
+  };
+
+  return saveSlotService.serialize(state, p);
+}
+
+export function deserializeArtwork(data: SerializedArtwork, p: p5): Partial<ArtworkState> {
+  return saveSlotService.deserialize(data, p);
+}
