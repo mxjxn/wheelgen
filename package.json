@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:viewer": "vite build --config vite.viewer.config.ts",
+    "build:all": "vite build && pnpm run build:viewer",
     "preview": "vite preview",
     "deploy": "npm run build && gh-pages -d dist",
     "version:patch": "npm version patch && npm run deploy",

@@ -23,12 +23,15 @@ export interface SerializedArtwork {
     color2Index: number;
     gradientStop: number;
     maxRadius: number;
+    color1Opacity?: number;
+    color2Opacity?: number;
   };
   globals: {
     randomness: number;
     strokeCount: number;
     colorBleed: number;
     globalStrokeWidth: number;
+    randomSeed: number;
   };
   guidesVisible: boolean;
   backgroundColor: SerializedColor | null;
@@ -216,15 +219,35 @@ class SaveSlotService {
    * Deserialize artwork state
    */
   private deserializeArtwork(serialized: SerializedArtwork, p: p5): Partial<ArtworkState> {
+    const defaultInnerDot = {
+      visible: false,
+      radius: 0,
+      color1Index: 0,
+      color2Index: 1,
+      gradientStop: 0.5,
+      maxRadius: 0,
+      color1Opacity: 180,
+      color2Opacity: 0,
+    };
     return {
       rings: serialized.rings.map(ring => this.deserializeRing(ring, p)),
       palette: serialized.palette.map(color => this.deserializeColor(color, p)),
-      innerDot: serialized.innerDot,
+      innerDot: { ...defaultInnerDot, ...serialized.innerDot },
       globals: serialized.globals,
       guidesVisible: serialized.guidesVisible,
       backgroundColor: serialized.backgroundColor ? this.deserializeColor(serialized.backgroundColor, p) : null,
       colorLock: serialized.colorLock
     };
+  }
+
+  /**
+   * Public method to deserialize from raw SerializedArtwork (for standalone viewer)
+   */
+  public deserializeFromData(serialized: SerializedArtwork, p: p5): Partial<ArtworkState> {
+    const seed = serialized.globals?.randomSeed ?? 0;
+    p.randomSeed(seed);
+    p.noiseSeed(seed);
+    return this.deserializeArtwork(serialized, p);
   }
 
   /**
@@ -265,12 +288,15 @@ class SaveSlotService {
           color2Index: 1,
           gradientStop: 0.5,
           maxRadius: 0,
+          color1Opacity: 180,
+          color2Opacity: 0,
         },
         globals: {
           randomness: 0.0,
           strokeCount: 24,
           colorBleed: 0.3,
           globalStrokeWidth: 0.0,
+          randomSeed: 0,
         },
         guidesVisible: true,
         backgroundColor: null,
@@ -320,6 +346,9 @@ class SaveSlotService {
     if (!slot || slot.timestamp === 0) return null;
 
     try {
+      const seed = slot.data.globals?.randomSeed ?? 0;
+      p.randomSeed(seed);
+      p.noiseSeed(seed);
       return this.deserializeArtwork(slot.data, p);
     } catch (error) {
       return null;

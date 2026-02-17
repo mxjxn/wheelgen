@@ -12,6 +12,7 @@ export interface GlobalsState {
   strokeCount: number;
   colorBleed: number;
   globalStrokeWidth: number;
+  randomSeed: number;
 }
 
 export interface InnerDotState {
@@ -76,6 +77,7 @@ export const [globals, setGlobals] = createSignal<GlobalsState>({
   strokeCount: 24,
   colorBleed: 0.3,
   globalStrokeWidth: 0.0,
+  randomSeed: 0,
 });
 export const [guidesVisible, setGuidesVisible] = createSignal(true);
 export const [hasChanges, setHasChanges] = createSignal(false);
@@ -406,7 +408,10 @@ export const initializeArtwork = (p: p5) => {
   const maxRadius = Math.min(p.width, p.height) / 2 * 0.85;
   const minRadius = 50;
 
-  p.noiseSeed(p.random(1000));
+  const seed = Math.floor(p.random(1000000000));
+  p.randomSeed(seed);
+  p.noiseSeed(seed);
+  setGlobals(prev => ({ ...prev, randomSeed: seed }));
   p.colorMode(p.HSB, 360, 100, 100);
   const newPalette = generatePalette(p);
   setPalette(newPalette);
